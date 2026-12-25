@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6f3f2f" />
+    <title>Doce Gest - Gestão para Confeitarias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark">DG</div>
+          <div>
+            <strong>Doce Gest</strong>
+            <span>Gestão de confeitaria</span>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+          <button class="nav-item active" data-page="dashboard">
+            <span class="nav-icon">⌂</span><span>Visão geral</span>
+          </button>
+          <button class="nav-item" data-page="orders">
+            <span class="nav-icon">▤</span><span>Pedidos</span>
+            <span class="nav-count" id="ordersCount">0</span>
+          </button>
+          <button class="nav-item" data-page="clients">
+            <span class="nav-icon">♙</span><span>Clientes</span>
+          </button>
+          <button class="nav-item" data-page="themes">
+            <span class="nav-icon">✦</span><span>Temas</span>
+          </button>
+          <button class="nav-item" data-page="schedule">
+            <span class="nav-icon">◷</span><span>Agenda</span>
+          </button>
+          <button class="nav-item" data-page="reports">
+            <span class="nav-icon">↗</span><span>Relatórios</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="tip-card">
+            <span>💡</span>
+            <p><strong>Dica do dia</strong>Confirme os detalhes do bolo antes de iniciar a produção.</p>
+          </div>
+          <button class="nav-item" id="resetData">
+            <span class="nav-icon">↻</span><span>Restaurar dados</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="menuButton" aria-label="Abrir menu">☰</button>
+          <div class="topbar-title">
+            <span id="pageEyebrow">Painel principal</span>
+            <h1 id="pageTitle">Visão geral</h1>
+          </div>
+          <div class="topbar-actions">
+            <label class="search-box">
+              <span>⌕</span>
+              <input id="globalSearch" type="search" placeholder="Buscar..." aria-label="Buscar" />
+            </label>
+            <button class="primary-button" id="newOrderButton"><span>＋</span> Novo pedido</button>
+          </div>
+        </header>
+
+        <main id="app" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow" id="modalEyebrow">Cadastro</span>
+            <h2 id="modalTitle">Novo pedido</h2>
+          </div>
+          <button class="icon-button" id="closeModal" aria-label="Fechar">×</button>
+        </div>
+        <div id="modalBody"></div>
+      </section>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
